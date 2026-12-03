@@ -116,15 +116,15 @@ export function WorkSplitPane({
     <div
       ref={containerRef}
       tabIndex={0}
-      className="bg-background-100/30 border border-background-400/60 outline-none overflow-hidden"
+      className="bg-background-100/30 border border-background-400/60 outline-none h-[60vh] flex flex-col overflow-hidden"
     >
       <div className="flex justify-between items-center px-3 py-2 border-background-400/60 border-b font-mono text-white/45 text-xs">
         <span>~/work</span>
         <span className="hidden sm:inline">j/k navigate · enter open</span>
       </div>
 
-      <div className="grid md:grid-cols-[minmax(0,0.4fr)_minmax(0,1.1fr)] min-h-[240px] md:min-h-[280px]">
-        <div className="p-2 md:p-3 border-background-400/60 md:border-r border-b md:border-b-0 overflow-y-auto">
+      <div className="grid md:grid-cols-[minmax(0,0.4fr)_minmax(0,1.1fr)] flex-1 min-h-0">
+        <div className="p-2 md:p-3 border-background-400/60 md:border-r border-b md:border-b-0 overflow-y-auto min-h-0">
           <p className="mb-1 px-2 py-1 font-mono text-white/35 text-xs uppercase tracking-wider">
             featured/
           </p>
@@ -176,7 +176,7 @@ export function WorkSplitPane({
           </Link>
         </div>
 
-        <div className="min-w-0">
+        <div className="min-w-0 overflow-y-auto min-h-0">
           {active ? (
             <motion.div
               key={active.id}

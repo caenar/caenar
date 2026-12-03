@@ -343,13 +343,12 @@ function NodeCard({
       >
         <div className="flex items-center gap-2 mb-2">
           <p
-            className={`font-mono text-xs uppercase tracking-wider w-fit px-1.5 py-0.5 bg-foreground-300/5 ${
-              node.id === "creative" || node.id === "web"
+            className={`font-mono text-xs uppercase tracking-wider w-fit px-1.5 py-0.5 bg-foreground-300/5 ${node.id === "creative" || node.id === "web"
                 ? "text-cyan-300"
                 : node.id === "programming" || node.id === "linux"
                   ? "text-pink-300"
                   : "text-violet-100"
-            }`}
+              }`}
           >
             {node.label}
           </p>
@@ -553,9 +552,12 @@ export default function CuriosityFlow() {
   const reduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start 0.6", "end 1"],
+    offset: ["start 0.8", "end 0.6"],
   });
-
+  const headerOpacity = useTransform(scrollYProgress, [0, 0.15], [0, 1]);
+  const headerY = useTransform(scrollYProgress, [0, 0.15], [8, 0]);
+  const headerBlur = useTransform(scrollYProgress, [0, 0.15], [3, 0]);
+  const headerFilter = useTransform(headerBlur, (v) => `blur(${v}px)`);
   const registerRef = useCallback((id: NodeId, el: HTMLDivElement | null) => {
     nodeRefs.current[id] = el;
   }, []);
@@ -602,15 +604,12 @@ export default function CuriosityFlow() {
   const totalSteps = Math.max(12, ...paths.map((p) => p.step + 1));
 
   return (
-    <section className="relative overflow-hidden pb-20 pt-20 sm:pb-28 sm:pt-28 md:pb-36 md:pt-32 lg:pb-44 lg:pt-36">
+    <section className="relative overflow-hidden content">
       <div aria-hidden className="pointer-events-none absolute inset-0" />
-      <div className="relative w-full px-4 sm:px-6 md:px-[8vw] lg:px-[15vw]">
+      <div className="relative w-full">
         <motion.div
           className="grid gap-2 mb-14 md:mb-20 items-center justify-items-center text-center"
-          initial={{ opacity: 0, y: 8, filter: "blur(3px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          viewport={{ once: false, amount: 0.3 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          style={{ opacity: headerOpacity, y: headerY, filter: headerFilter }}
         >
           <p className="font-mono text-sm uppercase tracking-wider text-violet-100">
             What led to what?
